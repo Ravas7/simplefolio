@@ -1,78 +1,149 @@
-#projects {
-  background-color: $white-color;
-  color: $dark-blue-text;
-  margin-top: -10rem;
-  padding-top: 15rem;
+@use "../abstracts/mixins" as *;
 
-  @include respond(tab-land) {
-    margin-top: 0;
-    padding-top: 5rem;
+.project {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 3rem;
+  align-items: center;
+  margin-bottom: 6rem;
+
+  // Alternate image side on every other project
+  &:nth-of-type(odd):not(.project--featured) .project__info {
+    order: 2;
   }
 
-  .project-wrapper {
-    margin-bottom: 15rem;
+  @include below($bp-md) {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    margin-bottom: 4.5rem;
 
-    @include respond(phone) {
-      margin-bottom: 0rem;
+    &:nth-of-type(odd):not(.project--featured) .project__info {
+      order: 0;
     }
 
-    .row {
-      margin-bottom: 8rem;
-
-      @include respond(phone) {
-        margin-bottom: 4rem;
-      }
-    }
-
-    &__text {
-      text-align: left;
-
-      @include respond(phone) {
-        margin-bottom: 2.5rem !important;
-      }
-      @include respond(tab-land) {
-        margin-bottom: 4.8rem;
-      }
-
-      &-title {
-        font-weight: bold;
-        margin-bottom: 1.8rem;
-        font-size: $mid-font-size;
-
-        @include respond(phone) {
-          font-size: 2rem;
-        }
-      }
-
-      & p > a {
-        color: $secondary-color;
-      }
-    }
-
-    &__image {
-      width: 90%;
-      margin: 0 auto;
-
-      @include respond(tab-land) {
-        width: 100%;
-        margin: 0;
-      }
-
-      & .thumbnail {
-        border: none;
-        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
-        transition: all 0.2s ease-out;
-        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.08), 0 0 6px rgba(0, 0, 0, 0.05);
-        transition: 0.5s transform cubic-bezier(0.155, 1.105, 0.295, 1.12),
-          0.5s box-shadow,
-          0.5s -webkit-transform cubic-bezier(0.155, 1.105, 0.295, 1.12);
-
-        @include respond(phone) {
-          border: 1px solid $light-grey;
-          box-shadow: none;
-          margin-bottom: 3.2rem;
-        }
-      }
+    .project__media {
+      order: -1;
     }
   }
+
+  &--featured {
+    padding: 2rem;
+    border: 1px solid rgba(124, 243, 160, 0.35);
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--accent-dim), transparent 60%);
+
+    @include below($bp-sm) {
+      padding: 1.25rem;
+    }
+  }
+}
+
+.project__label {
+  @include mono;
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.project__title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.project__desc {
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.project__media {
+  display: block;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.thumb {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
+.projects__subtitle {
+  @include mono;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.mini-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.mini {
+  display: flex;
+  flex-direction: column;
+
+  .tags {
+    margin-top: auto;
+  }
+}
+
+.mini__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  font-size: 1.6rem;
+  color: var(--accent);
+
+  a {
+    font-size: 1.3rem;
+    color: var(--muted);
+
+    &:hover {
+      color: var(--accent);
+      opacity: 1;
+    }
+  }
+}
+
+.mini__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 0.6rem;
+}
+
+.card .mini__desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.projects__more {
+  @include mono;
+  text-align: center;
+  color: var(--muted);
+  margin: 0;
 }

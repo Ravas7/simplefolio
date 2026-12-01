@@ -1,0 +1,45 @@
+@use "../abstracts/mixins" as *;
+
+.card {
+  padding: 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.25s;
+
+  &:hover {
+    border-color: rgba(124, 243, 160, 0.35);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.card__title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.25rem 0 1.1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+
+  .fa {
+    color: var(--accent);
+    width: 1.1em;
+  }
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+
+  @include below(1000px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include below($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}

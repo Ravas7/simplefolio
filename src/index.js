@@ -1,6 +1,12 @@
-import initScrollReveal from "./scripts/scrollReveal";
+import initReveal from "./scripts/reveal";
 import initTiltEffect from "./scripts/tiltAnimation";
-import { targetElements, defaultProps } from "./data/scrollRevealConfig";
+import initNav from "./scripts/nav";
+import initTyped from "./scripts/typed";
 
-initScrollReveal(targetElements, defaultProps);
+initNav();
+initReveal();
+initTyped();
 initTiltEffect();
+
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();

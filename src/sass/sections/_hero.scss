@@ -1,68 +1,124 @@
-#hero {
+@use "../abstracts/mixins" as *;
+
+.hero {
+  position: relative;
   min-height: 100vh;
-  height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
-  border-bottom: 0px;
-  background: $white-color;
-  font-weight: 400;
-  color: $dark-blue-text;
-  padding: 0rem 5.6rem;
-  margin-bottom: 0;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  z-index: -1;
+  padding: calc(var(--nav-h) + 3rem) 0 4rem;
+  overflow: hidden;
+}
 
-  // Set position sticky so the jumbotron stays fixed while you scroll.
-  // position: sticky;
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.35;
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 20%, transparent 75%);
 
-  // If you want to set a background image on the hero section, uncomment these with your custom image
-
-  /* background: url("/src/assets/[your-image].png");
-  background-position: center;
-  background-size: cover; */
-
-  @include respond(phone) {
-    padding: 0rem $default-font-size;
+  &::after {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    top: 10%;
+    left: 5%;
+    background: radial-gradient(circle, rgba(124, 243, 160, 0.16), transparent 65%);
+    filter: blur(20px);
   }
+}
 
-  .hero-title {
-    font-size: 5.6rem;
-    font-weight: 700;
-    margin-bottom: 3.2rem;
-    text-align: left;
+.hero__inner {
+  position: relative;
+}
 
-    @include respond(tab-land) {
-      font-size: 4rem;
-    }
-    @include respond(tab-port) {
-      font-size: 3.6rem;
-      text-align: center;
-    }
-    @include respond(phone) {
-      font-size: 3.5rem;
-      line-height: 1.5;
-    }
-    @include respond(phone-xs) {
-      font-size: 2.8rem;
-    }
+.hero__prompt {
+  @include mono;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.hero__title {
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+}
+
+.hero__role {
+  @include mono;
+  font-size: clamp(1.15rem, 3vw, 1.75rem);
+  color: var(--muted);
+  min-height: 1.6em;
+  margin-bottom: 1.5rem;
+}
+
+.hero__lead {
+  max-width: 600px;
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin-bottom: 2.25rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.status {
+  @include mono;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.status__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(124, 243, 160, 0.6);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 8px rgba(124, 243, 160, 0);
   }
+  100% {
+    box-shadow: 0 0 0 0 rgba(124, 243, 160, 0);
+  }
+}
 
-  .hero-cta {
-    display: flex;
+.hero__social {
+  display: flex;
+  gap: 1.1rem;
+  font-size: 1.3rem;
 
-    @include respond(tab-port) {
-      justify-content: center;
-    }
+  a {
+    color: var(--muted);
 
-    & a {
-      font-size: 2.4rem;
-
-      @include respond(phone) {
-        font-size: 2rem;
-      }
+    &:hover {
+      color: var(--accent);
+      opacity: 1;
     }
   }
 }
